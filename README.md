@@ -6,6 +6,7 @@ Live: https://purvankit.github.io/portfolio-final/
 
 - Plain HTML, CSS and JavaScript, with no build step
 - Every project has its own link, such as `#soc-home-lab`
+- Each project opens with a short animated replay of an attack, in `js/scenes.js`
 - The arrow keys, or the arrows beside a window, move between projects
 - All content is readable without JavaScript
 

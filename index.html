@@ -26,7 +26,7 @@
 <main class="desk">
 <header>
 <h1>Purvankit Khadatkar</h1>
-<p>Electrical and computer engineering student in Pune. I like taking things apart to see how they work, then building my own.</p>
+<p>Electrical and computer engineering student in Pune, interested in security.</p>
 </header>
 
 <section aria-labelledby="projects">
@@ -62,14 +62,16 @@
 
 <section aria-labelledby="about">
 <h2 id="about">About</h2>
-<p class="big">I'm in the final year of my degree at <b class="pink">MIT World Peace University</b>. Before security I built websites, including a <b class="orange">live Shopify store</b>. I also practise on <a class="green" href="https://tryhackme.com/p/erebus">TryHackMe</a>, where I'm in the top 15% of users.</p>
-<ol class="route" aria-label="What I have worked on, in order">
-<li class="orange"><b>Websites</b><span>Built a live Shopify store at Excavate India</span></li>
-<li class="green"><b>Embedded</b><span>Microcontrollers and sensors on a CAN bus</span><a href="#can-bus">can-bus</a></li>
-<li class="yellow"><b>Networks</b><span>Software-defined control for substations</span><a href="#sdn-substation">sdn-substation</a></li>
-<li class="blue"><b>Cloud</b><span>Device monitoring and detection on AWS</span><a href="#iot-on-aws">iot-on-aws</a></li>
-<li class="red"><b>Security operations</b><span>Attack, detect, respond</span><a href="#soc-home-lab">soc-home-lab</a></li>
-</ol>
+<div class="board">
+<p class="note pink wide"><span>Final year at <b>MIT World Peace University</b></span></p>
+<p class="note green"><span>Learning security on <a href="https://tryhackme.com/p/erebus">TryHackMe</a>, where I'm in the top 15% of users</span></p>
+<p class="note orange"><span>Built websites first, including a live Shopify store for <b>Excavate India</b></span></p>
+<div class="race red">
+<p><b>Away from the computer: F1 and motorsport.</b></p>
+<div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grid"><button type="button" class="go">Start</button><p class="result" role="status">How quick is your start? Hit the button when the lights go out.</p></div>
+</div>
+</div>
 </section>
 
 <section aria-labelledby="contact">
@@ -94,11 +96,19 @@
 <div>
 <h3>A small company network that I attack, then defend</h3>
 <p>An isolated Active Directory domain with a Kali attacker and a Wazuh SIEM, all on one laptop. The SIEM collects Windows Security, Sysmon and PowerShell logs, plus AWS CloudTrail and alerts from my IoT project.</p>
-<p>Each attack goes through the same loop: run it, find its events, write a rule, prove that the rule fires, then check that it stays silent on normal activity.</p>
-<dl class="nums"><div><dt>13</dt><dd>custom detection rules</dd></div><div><dt>12</dt><dd>MITRE ATT&amp;CK techniques covered</dd></div><div><dt>1.8 s</dt><dd>from alert to blocking the attacker</dd></div></dl><p><a class="go" href="https://github.com/purvankit/soc-home-lab">See the code on GitHub</a></p>
+<p>Each attack goes through the same loop: run it, find its events, write a rule, prove that the rule fires, then check that it stays silent on normal activity. So far that has produced 13 rules covering 12 MITRE ATT&amp;CK techniques.</p>
+<p><a class="go line" href="https://github.com/purvankit/soc-home-lab">See the code on GitHub</a></p>
 </div>
 <div>
-<div class="flow"><div class="row"><div class=key><b>Kali Linux</b><span>NetExec and Impacket</span></div></div><p>attacks</p><div class="row"><div><b>Domain controller</b><span>Windows Server 2025</span></div><div><b>Workstation</b><span>Windows 11</span></div></div><p>Sysmon and Windows logs</p><div class="row"><div><b>Wazuh</b><span>Rules, alerts and automatic blocking</span></div></div></div>
+<div class="scene">
+<div class="stage"><svg aria-hidden="true"><line x1="20%" y1="20%" x2="78%" y2="20%"/><line x1="78%" y1="20%" x2="78%" y2="80%"/><line x1="20%" y1="80%" x2="78%" y2="80%"/></svg>
+<div class="node enemy" data-node="kali" style="--x:20;--y:20"><b>Kali Linux</b><span>The attacker</span></div>
+<div class="node" data-node="dc" style="--x:78;--y:20"><b>Domain controller</b><span>Windows Server</span></div>
+<div class="node" data-node="pc" style="--x:20;--y:80"><b>Workstation</b><span>Windows 11</span></div>
+<div class="node" data-node="wazuh" style="--x:78;--y:80"><b>Wazuh</b><span>Rules and alerts</span></div>
+</div>
+<div class="controls"><button type="button" class="go run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span>Run the attack</span></button><p class="say" role="status">An illustration of a password spray, with times from a real run.</p></div>
+</div>
 </div>
 </article>
 <article data-file="detection" class=split>
@@ -140,11 +150,19 @@
 <div>
 <h3>A two-node CAN network with injected attacks</h3>
 <p>CAN is the bus that a vehicle's control units use to exchange messages. A frame carries an ID and up to 8 bytes of data, but nothing that proves who sent it.</p>
-<p>This project builds a small bus from two ESP32 boards, each with an MCP2515 controller. They exchange distance and motion readings, while bridge firmware logs every frame to a PC over USB and can inject frames for testing.</p>
-<dl class="nums"><div><dt>500</dt><dd>kbit/s bus speed</dd></div><div><dt>2</dt><dd>ESP32 nodes</dd></div><div><dt>2,118</dt><dd>frames recorded</dd></div></dl><p><a class="go" href="https://github.com/purvankit/can-bus-bench">See the code on GitHub</a></p>
+<p>This project builds a small 500 kbit/s bus from two ESP32 boards, each with an MCP2515 controller. They exchange distance and motion readings, while bridge firmware logs every frame to a PC over USB and can inject frames for testing. The recording in the repo holds 2,118 frames.</p>
+<p><a class="go line" href="https://github.com/purvankit/can-bus-bench">See the code on GitHub</a></p>
 </div>
 <div>
-<figure><a href="images/can-bench.jpg"><img src="images/can-bench.jpg" width="1400" height="1050" loading="lazy" alt="Two ESP32 boards, two CAN modules and sensors wired together on a breadboard"></a><figcaption>The bench: two ESP32 boards, their CAN modules and the sensors.</figcaption></figure>
+<div class="scene">
+<div class="stage"><svg aria-hidden="true"><line x1="4%" y1="50%" x2="96%" y2="50%" class="bus"/><line x1="22%" y1="17%" x2="22%" y2="50%"/><line x1="78%" y1="17%" x2="78%" y2="50%"/><line x1="22%" y1="50%" x2="22%" y2="83%"/><line x1="22%" y1="83%" x2="78%" y2="83%"/></svg>
+<div class="node" data-node="distance" style="--x:22;--y:17"><b>ESP32</b><span>Distance sensor</span></div>
+<div class="node" data-node="motion" style="--x:78;--y:17"><b>ESP32</b><span>Motion sensor</span></div>
+<div class="node enemy" data-node="bridge" style="--x:22;--y:83"><b>Bridge</b><span>Logs and injects</span></div>
+<div class="node" data-node="pc" style="--x:78;--y:83"><b>PC</b><span>Records and checks</span></div>
+</div>
+<div class="controls"><button type="button" class="go run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span>Run the attack</span></button><p class="say" role="status">An illustration of a flood on the bus, slowed down.</p></div>
+</div>
 </div>
 </article>
 <article data-file="attacks" class=split>
@@ -158,10 +176,13 @@
 <figure class="chart"><div class="plot"><s style="--v:100">100</s><s style="--v:50">50</s><s style="--v:0">0</s><div class="bars"><i style="--v:6" title="0 s: 6 frames"></i><i style="--v:5" title="1 s: 5 frames"></i><i style="--v:5" title="2 s: 5 frames"></i><i style="--v:5" title="3 s: 5 frames"></i><i style="--v:5" title="4 s: 5 frames"></i><i style="--v:5" title="5 s: 5 frames"></i><i style="--v:5" title="6 s: 5 frames"></i><i style="--v:5" title="7 s: 5 frames"></i><i style="--v:5" title="8 s: 5 frames"></i><i style="--v:5" title="9 s: 5 frames"></i><i style="--v:5" title="10 s: 5 frames"></i><i style="--v:5" title="11 s: 5 frames"></i><i style="--v:5" title="12 s: 5 frames"></i><i style="--v:5" title="13 s: 5 frames"></i><i style="--v:5" title="14 s: 5 frames"></i><i style="--v:5" title="15 s: 5 frames"></i><i style="--v:5" title="16 s: 5 frames"></i><i style="--v:5" title="17 s: 5 frames"></i><i style="--v:5" title="18 s: 5 frames"></i><i style="--v:5" title="19 s: 5 frames"></i><i style="--v:5" title="20 s: 5 frames"></i><i style="--v:5" title="21 s: 5 frames"></i><i style="--v:5" title="22 s: 5 frames"></i><i style="--v:5" title="23 s: 5 frames"></i><i style="--v:5" title="24 s: 5 frames"></i><i style="--v:5" title="25 s: 5 frames"></i><i style="--v:5" title="26 s: 5 frames"></i><i style="--v:5" title="27 s: 5 frames"></i><i style="--v:22" class=hot title="28 s: 22 frames, flood"></i><i style="--v:111" class=hot title="29 s: 111 frames, flood"></i><i style="--v:111" class=hot title="30 s: 111 frames, flood"></i><i style="--v:111" class=hot title="31 s: 111 frames, flood"></i><i style="--v:112" class=hot title="32 s: 112 frames, flood"></i><i style="--v:111" class=hot title="33 s: 111 frames, flood"></i><i style="--v:43" class=hot title="34 s: 43 frames, flood"></i><i style="--v:0" title="35 s: 0 frames"></i><i style="--v:0" title="36 s: 0 frames"></i><i style="--v:0" title="37 s: 0 frames"></i><i style="--v:3" title="38 s: 3 frames"></i><i style="--v:5" title="39 s: 5 frames"></i><i style="--v:5" title="40 s: 5 frames"></i><i style="--v:5" title="41 s: 5 frames"></i><i style="--v:5" title="42 s: 5 frames"></i><i style="--v:5" title="43 s: 5 frames"></i><i style="--v:5" title="44 s: 5 frames"></i><i style="--v:5" title="45 s: 5 frames"></i><i style="--v:5" title="46 s: 5 frames"></i><i style="--v:5" title="47 s: 5 frames"></i><i style="--v:5" title="48 s: 5 frames"></i><i style="--v:5" title="49 s: 5 frames"></i><i style="--v:5" title="50 s: 5 frames"></i><i style="--v:5" title="51 s: 5 frames"></i><i style="--v:5" title="52 s: 5 frames"></i><i style="--v:5" title="53 s: 5 frames"></i><i style="--v:5" title="54 s: 5 frames"></i><i style="--v:5" title="55 s: 5 frames"></i><i style="--v:5" title="56 s: 5 frames"></i><i style="--v:5" title="57 s: 5 frames"></i><i style="--v:5" title="58 s: 5 frames"></i><i style="--v:5" title="59 s: 5 frames"></i><i style="--v:6" class=hot title="60 s: 6 frames, replay"></i><i style="--v:7" class=hot title="61 s: 7 frames, replay"></i><i style="--v:7" class=hot title="62 s: 7 frames, replay"></i><i style="--v:6" class=hot title="63 s: 6 frames, replay"></i><i style="--v:7" class=hot title="64 s: 7 frames, replay"></i></div><em style="--x:32;--v:112">Flood</em><em class="end" style="--v:12">Replay</em></div><div class="axis"><span style="--x:0">0 s</span><span style="--x:20">20 s</span><span style="--x:40">40 s</span><span style="--x:60">60 s</span></div><figcaption>Frames per second at the start of the recording. Normal traffic is 5 per second and the flood reaches 112.</figcaption></figure>
 </div>
 </article>
-<article data-file="tools">
+<article data-file="tools" class=split>
 <div>
 <h3>Tools used</h3>
-<dl class="rows two"><div><dt>ESP32</dt><dd>Runs the sensor nodes and the bridge</dd></div><div><dt>MCP2515</dt><dd>CAN controller, connected over SPI</dd></div><div><dt>VL53L0X</dt><dd>Distance sensor, connected over I2C</dd></div><div><dt>MPU6050</dt><dd>Motion sensor, connected over I2C</dd></div><div><dt>Arduino C++</dt><dd>Firmware for the nodes and the bridge</dd></div><div><dt>Python</dt><dd>Records the bus and checks it for attacks</dd></div></dl>
+<dl class="rows"><div><dt>ESP32</dt><dd>Runs the sensor nodes and the bridge</dd></div><div><dt>MCP2515</dt><dd>CAN controller, connected over SPI</dd></div><div><dt>VL53L0X</dt><dd>Distance sensor, connected over I2C</dd></div><div><dt>MPU6050</dt><dd>Motion sensor, connected over I2C</dd></div><div><dt>Arduino C++</dt><dd>Firmware for the nodes and the bridge</dd></div><div><dt>Python</dt><dd>Records the bus and checks it for attacks</dd></div></dl>
+</div>
+<div>
+<figure><a href="images/can-bench.jpg"><img src="images/can-bench.jpg" width="1400" height="1050" loading="lazy" alt="Two ESP32 boards, two CAN modules and sensors wired together on a breadboard"></a><figcaption>The bench: two ESP32 boards, their CAN modules and the sensors.</figcaption></figure>
 </div>
 </article>
 </div></div>
@@ -177,10 +198,19 @@
 <h3>Industrial IoT monitoring that notices a stolen identity</h3>
 <p>Five simulated substation and factory devices stream telemetry to AWS, and a detector checks every message.</p>
 <p>TLS keeps outsiders out, so the interesting attacker is one who holds a real device's certificate. That is the case this platform is built to catch.</p>
-<dl class="nums"><div><dt>6 of 6</dt><dd>attacks caught from a stolen device certificate</dd></div><div><dt>0</dt><dd>false alerts across 4,382 normal messages</dd></div><div><dt>54 → 0</dt><dd>high and critical image findings</dd></div></dl><p><a class="go" href="https://github.com/purvankit/iiot-secure-monitor">See the code on GitHub</a></p>
+<p>In testing it caught all 6 attacks made with a stolen certificate, and raised no false alerts across 4,382 normal messages.</p>
+<p><a class="go line" href="https://github.com/purvankit/iiot-secure-monitor">See the code on GitHub</a></p>
 </div>
 <div>
-<figure><a href="images/iot-dashboard.png"><img src="images/iot-dashboard.png" width="1280" height="678" loading="lazy" alt="Grafana dashboard with message rate, alerts per rule and rejected messages"></a><figcaption>The Grafana dashboard during an attack run.</figcaption></figure>
+<div class="scene">
+<div class="stage"><svg aria-hidden="true"><line x1="20%" y1="20%" x2="78%" y2="20%"/><line x1="20%" y1="80%" x2="78%" y2="20%"/><line x1="78%" y1="20%" x2="78%" y2="80%"/></svg>
+<div class="node" data-node="device" style="--x:20;--y:20"><b>Real device</b><span>Own certificate</span></div>
+<div class="node enemy" data-node="attacker" style="--x:20;--y:80"><b>Attacker</b><span>Stolen certificate</span></div>
+<div class="node" data-node="core" style="--x:78;--y:20"><b>IoT Core</b><span>Checks identity</span></div>
+<div class="node" data-node="detector" style="--x:78;--y:80"><b>Detector</b><span>Checks behaviour</span></div>
+</div>
+<div class="controls"><button type="button" class="go run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span>Run the attack</span></button><p class="say" role="status">An illustration of a stolen device certificate in use.</p></div>
+</div>
 </div>
 </article>
 <article data-file="architecture">
@@ -197,6 +227,7 @@
 </div>
 <div>
 <figure><a href="images/iot-attack-run.png"><img src="images/iot-attack-run.png" width="1104" height="544" loading="lazy" alt="Terminal output listing eight alerts raised during the attack run, with detection times"></a><figcaption>One attack run, with each alert as the detector stored it.</figcaption></figure>
+<figure><a href="images/iot-dashboard.png"><img src="images/iot-dashboard.png" width="1280" height="678" loading="lazy" alt="Grafana dashboard with message rate, alerts per rule and rejected messages"></a><figcaption>The Grafana dashboard during an attack run.</figcaption></figure>
 </div>
 </article>
 <article data-file="devsecops">
@@ -223,11 +254,20 @@
 <div>
 <h3>Stopping forged trip messages in digital substations</h3>
 <p>In a digital substation, protection devices send GOOSE messages (IEC 61850) that tell circuit breakers to open. By default these messages are not authenticated, so a device on the network can forge or replay one.</p>
-<p>I built an emulated substation network with a Ryu SDN controller and Open vSwitch, then tested 3 defence modes against spoofing, insider and replay attacks.</p>
-<dl class="nums"><div><dt>195</dt><dd>test runs</dd></div><div><dt>3</dt><dd>attacks, each against 3 defence modes</dd></div><div><dt>~1 µs</dt><dd>added per frame</dd></div></dl><p class="meta">Code available on request.</p>
+<p>I built an emulated substation network with a Ryu SDN controller and Open vSwitch, then tested 3 defence modes against spoofing, insider and replay attacks. Over 195 runs, the defence added only about 1 µs per frame.</p>
+<p class="meta">Code available on request.</p>
 </div>
 <div>
-<div class="flow"><div class="row"><div><b>Protection device</b><span>Genuine</span></div><div class=key><b>Hijacked device</b><span>Trusted, but hostile</span></div><div class=key><b>Outsider</b><span>Not trusted</span></div></div><p>GOOSE messages</p><div class="row"><div><b>Open vSwitch</b><span>Forwards or drops</span></div><div><b>Ryu controller</b><span>Decides what may pass</span></div></div><p>allowed messages</p><div class="row"><div><b>Subscriber</b><span>Acts on the trip message</span></div></div></div>
+<div class="scene">
+<div class="stage"><svg aria-hidden="true"><line x1="20%" y1="15%" x2="50%" y2="50%"/><line x1="20%" y1="85%" x2="50%" y2="50%"/><line x1="80%" y1="15%" x2="50%" y2="50%"/><line x1="50%" y1="50%" x2="80%" y2="85%"/></svg>
+<div class="node" data-node="relay" style="--x:20;--y:15"><b>Protection device</b><span>Genuine</span></div>
+<div class="node enemy" data-node="hijacked" style="--x:20;--y:85"><b>Hijacked device</b><span>Trusted, but hostile</span></div>
+<div class="node" data-node="controller" style="--x:80;--y:15"><b>Ryu controller</b><span>Runs the defence</span></div>
+<div class="node" data-node="switch" style="--x:50;--y:50"><b>Open vSwitch</b><span>Forwards or drops</span></div>
+<div class="node" data-node="subscriber" style="--x:80;--y:85"><b>Subscriber</b><span>Acts on trips</span></div>
+</div>
+<div class="controls"><button type="button" class="go run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span>Run the attack</span></button><p class="say" role="status">An illustration of an insider attack under the hybrid Guard mode.</p></div>
+</div>
 </div>
 </article>
 <article data-file="results" class=split>
@@ -251,5 +291,6 @@
 </section>
 
 <script src="js/main.js"></script>
+<script src="js/scenes.js"></script>
 </body>
 </html>
