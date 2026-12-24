@@ -6,7 +6,7 @@ Live: https://purvankit.github.io/portfolio-final/
 
 - Plain HTML, CSS and JavaScript, with no build step
 - Every project has its own link, such as `#soc-home-lab`
-- Windows can be dragged on a computer and fill the screen on a phone
+- The arrow keys, or the arrows beside a window, move between projects
 - All content is readable without JavaScript
 
 To run it, open `index.html` in a browser.

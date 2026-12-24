@@ -63,15 +63,13 @@
 <section aria-labelledby="about">
 <h2 id="about">About</h2>
 <p class="big">I'm in the final year of my degree at <b class="pink">MIT World Peace University</b>. Before security I built websites, including a <b class="orange">live Shopify store</b>. I also practise on <a class="green" href="https://tryhackme.com/p/erebus">TryHackMe</a>, where I'm in the top 15% of users.</p>
-<ol class="time">
-<li class="pink" style="--s:1;--l:58"><strong>BTech, Electrical and Computer Engineering</strong> <span>Aug 2022 to May 2027</span><i></i></li>
-<li class="orange" style="--s:13;--l:4"><strong>Front end developer, Excavate India</strong> <span>Aug to Nov 2023</span><i></i></li>
-<li class="green" style="--s:36;--l:5"><strong><a href="#can-bus">can-bus</a></strong> <span>Jul to Nov 2025</span><i></i></li>
-<li class="yellow" style="--s:49;--l:4"><strong><a href="#sdn-substation">sdn-substation</a></strong> <span>Aug to Nov 2026</span><i></i></li>
-<li class="blue" style="--s:52;--l:1"><strong><a href="#iot-on-aws">iot-on-aws</a></strong> <span>Nov 2026</span><i></i></li>
-<li class="red" style="--s:53;--l:1"><strong><a href="#soc-home-lab">soc-home-lab</a></strong> <span>Dec 2026</span><i></i></li>
+<ol class="route" aria-label="What I have worked on, in order">
+<li class="orange"><b>Websites</b><span>Built a live Shopify store at Excavate India</span></li>
+<li class="green"><b>Embedded</b><span>Microcontrollers and sensors on a CAN bus</span><a href="#can-bus">can-bus</a></li>
+<li class="yellow"><b>Networks</b><span>Software-defined control for substations</span><a href="#sdn-substation">sdn-substation</a></li>
+<li class="blue"><b>Cloud</b><span>Device monitoring and detection on AWS</span><a href="#iot-on-aws">iot-on-aws</a></li>
+<li class="red"><b>Security operations</b><span>Attack, detect, respond</span><a href="#soc-home-lab">soc-home-lab</a></li>
 </ol>
-<div class="years" aria-hidden="true"><span style="--s:6">2023</span><span style="--s:18">2024</span><span style="--s:30">2025</span><span style="--s:42">2026</span><span style="--s:54">2027</span></div>
 </section>
 
 <section aria-labelledby="contact">
@@ -85,91 +83,86 @@
 </section>
 </main>
 
-<a class="resume" href="Resume/Resume_purvankit.pdf" target="_blank" rel="noopener">Resume</a>
+<a class="resume" href="Resume/Resume_purvankit.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12.5h7M9 16.5h7"/></svg>Resume</a>
 
 <section class="win red" id="soc-home-lab" aria-labelledby="t1">
 <div class="bar"><h2 id="t1" tabindex="-1">soc-home-lab</h2><a class="x" href="#" aria-label="Close soc-home-lab">×</a></div>
 <div class="body">
 <div class="files"></div>
 <div class="panes">
-<article data-file="overview">
+<article data-file="overview" class=split>
+<div>
 <h3>A small company network that I attack, then defend</h3>
-<p>An isolated Active Directory network with a Kali attacker and a Wazuh SIEM, all on one laptop. It collects Windows Security, Sysmon, PowerShell, AWS CloudTrail and industrial IoT logs.</p>
-<dl class="nums">
-<div><dt>13</dt><dd>custom detection rules</dd></div>
-<div><dt>12</dt><dd>MITRE ATT&amp;CK techniques covered</dd></div>
-<div><dt>1.8 s</dt><dd>from alert to blocking the attacker</dd></div>
-</dl>
-<p class="meta">December 2026</p>
-<p><a class="go" href="https://github.com/purvankit/soc-home-lab">See the code on GitHub</a></p>
+<p>An isolated Active Directory domain with a Kali attacker and a Wazuh SIEM, all on one laptop. The SIEM collects Windows Security, Sysmon and PowerShell logs, plus AWS CloudTrail and alerts from my IoT project.</p>
+<p>Each attack goes through the same loop: run it, find its events, write a rule, prove that the rule fires, then check that it stays silent on normal activity.</p>
+<dl class="nums"><div><dt>13</dt><dd>custom detection rules</dd></div><div><dt>12</dt><dd>MITRE ATT&amp;CK techniques covered</dd></div><div><dt>1.8 s</dt><dd>from alert to blocking the attacker</dd></div></dl><p><a class="go" href="https://github.com/purvankit/soc-home-lab">See the code on GitHub</a></p>
+</div>
+<div>
+<div class="flow"><div class="row"><div class=key><b>Kali Linux</b><span>NetExec and Impacket</span></div></div><p>attacks</p><div class="row"><div><b>Domain controller</b><span>Windows Server 2025</span></div><div><b>Workstation</b><span>Windows 11</span></div></div><p>Sysmon and Windows logs</p><div class="row"><div><b>Wazuh</b><span>Rules, alerts and automatic blocking</span></div></div></div>
+</div>
 </article>
-<article data-file="detection">
+<article data-file="detection" class=split>
+<div>
 <h3>Eight attack scenarios, each one investigated</h3>
-<p>They include password spraying and Kerberoasting. I ran each attack, found its events, wrote a rule, then checked that the rule stayed silent on normal activity.</p>
-<p>Over a 4-hour idle baseline there were 0 false alarms on Windows.</p>
+<dl class="rows"><div><dt>Credentials</dt><dd>Password spray, a spray that succeeds, Kerberoasting, reading LSASS memory</dd></div><div><dt>Execution</dt><dd>Encoded PowerShell, file download with certutil</dd></div><div><dt>Persistence</dt><dd>Scheduled task, registry Run key</dd></div><div><dt>Privileges</dt><dd>New member in an administrator group</dd></div></dl>
+<p>Over a 4-hour idle baseline there were 0 false alarms on Windows. Every rule also has a copy in Sigma, so other tools can use it.</p>
+</div>
+<div>
 <figure><a href="images/password-spray.png"><img src="images/password-spray.png" width="1920" height="1080" loading="lazy" alt="Wazuh dashboard showing six sign-in events against different users from one address, about two seconds apart"></a><figcaption>A password spray in Wazuh: one address, many users, about two seconds apart.</figcaption></figure>
+</div>
 </article>
-<article data-file="response">
+<article data-file="response" class=split>
+<div>
 <h3>The attacker is blocked without a person</h3>
-<p>When a password spray succeeds, an automatic response blocks the attacker's IP address. In the test it took 1.8 seconds from the alert.</p>
-<p>I also wrote 3 incident reports that follow the NIST SP 800-61 phases.</p>
-<p><a class="go" href="https://github.com/purvankit/soc-home-lab/tree/HEAD/reports">Read the incident reports</a></p>
+<p>When a password spray finds a valid account, Wazuh tells the domain controller to block the attacker's address. The block lifts by itself after three minutes.</p>
+<p>I wrote 3 incident reports that follow the NIST SP 800-61 phases:</p>
+<dl class="rows"><div><dt>High</dt><dd>A password spray finds a valid account</dd></div><div><dt>Medium</dt><dd>The stolen account is used for Kerberoasting</dd></div><div><dt>Critical</dt><dd>A new domain administrator, and persistence on a workstation</dd></div></dl><p><a class="go" href="https://github.com/purvankit/soc-home-lab/tree/HEAD/reports">Read the incident reports</a></p>
+</div>
+<div>
+<ol class="steps"><li><b>0 s</b>Password spray detected</li><li><b>4.6 s</b>The spray succeeds for one account</li><li class="key"><b>6.4 s</b>The attacker's address is blocked</li><li><b>3 min later</b>The block is removed</li></ol>
+</div>
 </article>
 <article data-file="tools">
+<div>
 <h3>Tools used</h3>
-<ul class="tags"><li>Wazuh</li><li>Sysmon</li><li>Sigma</li><li>Active Directory</li><li>Windows Server 2025</li><li>Kali Linux</li><li>NetExec</li><li>Impacket</li><li>Docker</li><li>AWS CloudTrail</li></ul>
+<dl class="rows two"><div><dt>Wazuh</dt><dd>Collects the logs, applies the rules and raises alerts</dd></div><div><dt>Sysmon</dt><dd>Detailed process and network logs from Windows</dd></div><div><dt>Sigma</dt><dd>A portable copy of every rule</dd></div><div><dt>Active Directory</dt><dd>The domain under attack</dd></div><div><dt>Windows Server 2025</dt><dd>Runs the domain controller</dd></div><div><dt>Kali Linux</dt><dd>The attacking machine</dd></div><div><dt>NetExec, Impacket</dt><dd>Run the attacks against the domain</dd></div><div><dt>VirtualBox</dt><dd>Keeps the lab network isolated</dd></div><div><dt>Docker</dt><dd>Hosts the Wazuh services</dd></div><div><dt>AWS CloudTrail</dt><dd>Sign-in records from my AWS account</dd></div></dl>
+</div>
 </article>
 </div></div>
 </section>
 
-<section class="win yellow" id="sdn-substation" aria-labelledby="t2">
-<div class="bar"><h2 id="t2" tabindex="-1">sdn-substation</h2><a class="x" href="#" aria-label="Close sdn-substation">×</a></div>
+<section class="win green" id="can-bus" aria-labelledby="t2">
+<div class="bar"><h2 id="t2" tabindex="-1">can-bus</h2><a class="x" href="#" aria-label="Close can-bus">×</a></div>
 <div class="body">
 <div class="files"></div>
 <div class="panes">
-<article data-file="overview">
-<h3>Stopping forged trip messages in digital substations</h3>
-<p>An emulated IEC 61850 substation network with a Ryu SDN controller and Open vSwitch. I tested 3 defence modes against GOOSE spoofing, insider and replay attacks.</p>
-<dl class="nums">
-<div><dt>195</dt><dd>test runs</dd></div>
-<div><dt>2–3</dt><dd>forged frames got through in hybrid Guard mode, down from 14,761</dd></div>
-<div><dt>~1 µs</dt><dd>added per frame</dd></div>
-</dl>
-<p class="meta">August to November 2026. Code available on request.</p>
+<article data-file="overview" class=split>
+<div>
+<h3>A two-node CAN network with injected attacks</h3>
+<p>CAN is the bus that a vehicle's control units use to exchange messages. A frame carries an ID and up to 8 bytes of data, but nothing that proves who sent it.</p>
+<p>This project builds a small bus from two ESP32 boards, each with an MCP2515 controller. They exchange distance and motion readings, while bridge firmware logs every frame to a PC over USB and can inject frames for testing.</p>
+<dl class="nums"><div><dt>500</dt><dd>kbit/s bus speed</dd></div><div><dt>2</dt><dd>ESP32 nodes</dd></div><div><dt>2,118</dt><dd>frames recorded</dd></div></dl><p><a class="go" href="https://github.com/purvankit/can-bus-bench">See the code on GitHub</a></p>
+</div>
+<div>
+<figure><a href="images/can-bench.jpg"><img src="images/can-bench.jpg" width="1400" height="1050" loading="lazy" alt="Two ESP32 boards, two CAN modules and sensors wired together on a breadboard"></a><figcaption>The bench: two ESP32 boards, their CAN modules and the sensors.</figcaption></figure>
+</div>
 </article>
-<article data-file="research">
-<h3>Paper under review</h3>
-<p>Submitted to the IEEE PES General Meeting 2027.</p>
-<p>The 14,761 and 2–3 figures are for a compromised device that the network already trusts, the hardest of the three attacks. There were no false alarms in the tests.</p>
-<p>The results are also shown on a Simscape Electrical model and a live Node-RED operator screen.</p>
-</article>
-<article data-file="tools">
-<h3>Tools used</h3>
-<ul class="tags"><li>Mininet</li><li>Ryu</li><li>Open vSwitch</li><li>OpenFlow</li><li>IEC 61850 GOOSE</li><li>MQTT</li><li>Node-RED</li><li>Simscape</li></ul>
-</article>
-</div></div>
-</section>
-
-<section class="win green" id="can-bus" aria-labelledby="t4">
-<div class="bar"><h2 id="t4" tabindex="-1">can-bus</h2><a class="x" href="#" aria-label="Close can-bus">×</a></div>
-<div class="body">
-<div class="files"></div>
-<div class="panes">
-<article data-file="overview">
-<h3>A car's nervous system, on a breadboard</h3>
-<p>The parts of a car talk over a shared pair of wires called a CAN bus, and nothing on it checks who is speaking. I wanted to see that for myself, so I built a tiny one to tinker with.</p>
-<figure><a href="images/can-bench.jpg"><img src="images/can-bench.jpg" width="1400" height="1050" loading="lazy" alt="Two ESP32 boards, two CAN modules and sensors wired together on a breadboard"></a></figure>
-<p class="meta">2025</p>
-<p><a class="go" href="https://github.com/purvankit/can-bus-bench">See the code on GitHub</a></p>
-</article>
-<article data-file="experiments">
-<h3>Being rude to my own bus</h3>
-<p>One board shares sensor readings and another listens in. Then I misbehave: I flood the wires with junk, or record old messages and play them back.</p>
-<p>A short Python script reads the recording afterwards and points out where each of those happened.</p>
+<article data-file="attacks" class=split>
+<div>
+<h3>What an attack looks like on the bus</h3>
+<p>Two kinds of attack traffic were injected, and a Python script looks for both in the recording.</p>
+<dl class="rows"><div><dt>Flood</dt><dd>Random frames crowd the bus. Flagged when traffic reaches 100 frames per second, measured over 200 ms.</dd></div><div><dt>Replay</dt><dd>Old frames are sent again. Flagged when one payload appears 5 times within 20 frames.</dd></div></dl>
+<p>Spoofing at a normal rate gets past both rules. Catching it would need message authentication or a model of how each sensor behaves.</p>
+</div>
+<div>
+<figure class="chart"><div class="plot"><s style="--v:100">100</s><s style="--v:50">50</s><s style="--v:0">0</s><div class="bars"><i style="--v:6" title="0 s: 6 frames"></i><i style="--v:5" title="1 s: 5 frames"></i><i style="--v:5" title="2 s: 5 frames"></i><i style="--v:5" title="3 s: 5 frames"></i><i style="--v:5" title="4 s: 5 frames"></i><i style="--v:5" title="5 s: 5 frames"></i><i style="--v:5" title="6 s: 5 frames"></i><i style="--v:5" title="7 s: 5 frames"></i><i style="--v:5" title="8 s: 5 frames"></i><i style="--v:5" title="9 s: 5 frames"></i><i style="--v:5" title="10 s: 5 frames"></i><i style="--v:5" title="11 s: 5 frames"></i><i style="--v:5" title="12 s: 5 frames"></i><i style="--v:5" title="13 s: 5 frames"></i><i style="--v:5" title="14 s: 5 frames"></i><i style="--v:5" title="15 s: 5 frames"></i><i style="--v:5" title="16 s: 5 frames"></i><i style="--v:5" title="17 s: 5 frames"></i><i style="--v:5" title="18 s: 5 frames"></i><i style="--v:5" title="19 s: 5 frames"></i><i style="--v:5" title="20 s: 5 frames"></i><i style="--v:5" title="21 s: 5 frames"></i><i style="--v:5" title="22 s: 5 frames"></i><i style="--v:5" title="23 s: 5 frames"></i><i style="--v:5" title="24 s: 5 frames"></i><i style="--v:5" title="25 s: 5 frames"></i><i style="--v:5" title="26 s: 5 frames"></i><i style="--v:5" title="27 s: 5 frames"></i><i style="--v:22" class=hot title="28 s: 22 frames, flood"></i><i style="--v:111" class=hot title="29 s: 111 frames, flood"></i><i style="--v:111" class=hot title="30 s: 111 frames, flood"></i><i style="--v:111" class=hot title="31 s: 111 frames, flood"></i><i style="--v:112" class=hot title="32 s: 112 frames, flood"></i><i style="--v:111" class=hot title="33 s: 111 frames, flood"></i><i style="--v:43" class=hot title="34 s: 43 frames, flood"></i><i style="--v:0" title="35 s: 0 frames"></i><i style="--v:0" title="36 s: 0 frames"></i><i style="--v:0" title="37 s: 0 frames"></i><i style="--v:3" title="38 s: 3 frames"></i><i style="--v:5" title="39 s: 5 frames"></i><i style="--v:5" title="40 s: 5 frames"></i><i style="--v:5" title="41 s: 5 frames"></i><i style="--v:5" title="42 s: 5 frames"></i><i style="--v:5" title="43 s: 5 frames"></i><i style="--v:5" title="44 s: 5 frames"></i><i style="--v:5" title="45 s: 5 frames"></i><i style="--v:5" title="46 s: 5 frames"></i><i style="--v:5" title="47 s: 5 frames"></i><i style="--v:5" title="48 s: 5 frames"></i><i style="--v:5" title="49 s: 5 frames"></i><i style="--v:5" title="50 s: 5 frames"></i><i style="--v:5" title="51 s: 5 frames"></i><i style="--v:5" title="52 s: 5 frames"></i><i style="--v:5" title="53 s: 5 frames"></i><i style="--v:5" title="54 s: 5 frames"></i><i style="--v:5" title="55 s: 5 frames"></i><i style="--v:5" title="56 s: 5 frames"></i><i style="--v:5" title="57 s: 5 frames"></i><i style="--v:5" title="58 s: 5 frames"></i><i style="--v:5" title="59 s: 5 frames"></i><i style="--v:6" class=hot title="60 s: 6 frames, replay"></i><i style="--v:7" class=hot title="61 s: 7 frames, replay"></i><i style="--v:7" class=hot title="62 s: 7 frames, replay"></i><i style="--v:6" class=hot title="63 s: 6 frames, replay"></i><i style="--v:7" class=hot title="64 s: 7 frames, replay"></i></div><em style="--x:32;--v:112">Flood</em><em class="end" style="--v:12">Replay</em></div><div class="axis"><span style="--x:0">0 s</span><span style="--x:20">20 s</span><span style="--x:40">40 s</span><span style="--x:60">60 s</span></div><figcaption>Frames per second at the start of the recording. Normal traffic is 5 per second and the flood reaches 112.</figcaption></figure>
+</div>
 </article>
 <article data-file="tools">
+<div>
 <h3>Tools used</h3>
-<ul class="tags"><li>ESP32</li><li>MCP2515</li><li>VL53L0X</li><li>MPU6050</li><li>Arduino</li><li>Python</li></ul>
+<dl class="rows two"><div><dt>ESP32</dt><dd>Runs the sensor nodes and the bridge</dd></div><div><dt>MCP2515</dt><dd>CAN controller, connected over SPI</dd></div><div><dt>VL53L0X</dt><dd>Distance sensor, connected over I2C</dd></div><div><dt>MPU6050</dt><dd>Motion sensor, connected over I2C</dd></div><div><dt>Arduino C++</dt><dd>Firmware for the nodes and the bridge</dd></div><div><dt>Python</dt><dd>Records the bus and checks it for attacks</dd></div></dl>
+</div>
 </article>
 </div></div>
 </section>
@@ -179,30 +172,80 @@
 <div class="body">
 <div class="files"></div>
 <div class="panes">
-<article data-file="overview">
+<article data-file="overview" class=split>
+<div>
 <h3>Industrial IoT monitoring that notices a stolen identity</h3>
-<p>Five simulated substation and factory devices stream telemetry to AWS over mutual-TLS MQTT, each with its own certificate. A detector on ECS Fargate checks every message.</p>
-<dl class="nums">
-<div><dt>6 of 6</dt><dd>attacks caught from a stolen device certificate</dd></div>
-<div><dt>0</dt><dd>false alerts across 4,382 normal messages</dd></div>
-<div><dt>54 → 0</dt><dd>high and critical image findings</dd></div>
-</dl>
-<p class="meta">November 2026</p>
-<p><a class="go" href="https://github.com/purvankit/iiot-secure-monitor">See the code on GitHub</a></p>
+<p>Five simulated substation and factory devices stream telemetry to AWS, and a detector checks every message.</p>
+<p>TLS keeps outsiders out, so the interesting attacker is one who holds a real device's certificate. That is the case this platform is built to catch.</p>
+<dl class="nums"><div><dt>6 of 6</dt><dd>attacks caught from a stolen device certificate</dd></div><div><dt>0</dt><dd>false alerts across 4,382 normal messages</dd></div><div><dt>54 → 0</dt><dd>high and critical image findings</dd></div></dl><p><a class="go" href="https://github.com/purvankit/iiot-secure-monitor">See the code on GitHub</a></p>
+</div>
+<div>
+<figure><a href="images/iot-dashboard.png"><img src="images/iot-dashboard.png" width="1280" height="678" loading="lazy" alt="Grafana dashboard with message rate, alerts per rule and rejected messages"></a><figcaption>The Grafana dashboard during an attack run.</figcaption></figure>
+</div>
 </article>
-<article data-file="detection">
+<article data-file="architecture">
+<div>
+<h3>From device to alert</h3>
+<div class="flow across"><div class="row"><div><b>5 devices</b><span>One certificate each</span></div></div><p>MQTT over TLS</p><div class="row"><div><b>IoT Core</b><span>Checks identity</span></div></div><p></p><div class="row"><div><b>SQS</b><span>Absorbs bursts</span></div></div><p></p><div class="row"><div class=key><b>ECS Fargate</b><span>Runs the detector</span></div></div><p></p><div class="row"><div><b>DynamoDB</b><span>Stores readings and alerts</span></div><div><b>SNS</b><span>Sends the email</span></div></div></div><dl class="rows"><div><dt>Identity</dt><dd>A device may publish only to its own topic. IoT Core adds the sender's ID, so the detector never trusts what a message says about itself.</dd></div><div><dt>Reliability</dt><dd>Failed messages are retried, then set aside after 5 attempts.</dd></div><div><dt>Cost</dt><dd>The detector scales to zero when it is not needed.</dd></div></dl>
+</div>
+</article>
+<article data-file="detection" class=split>
+<div>
 <h3>Four families of rules</h3>
-<p>Identity, physical plausibility, message flood, and replay in the style of GOOSE. Five of the six attacks were detected within 0.04 to 0.09 seconds. The sixth was rejected by AWS IoT Core, so it was found in the logs about a minute later.</p>
+<dl class="rows"><div><dt>Identity</dt><dd>A message claims to come from another device</dd></div><div><dt>Plausibility</dt><dd>A value, or its rate of change, is physically impossible</dd></div><div><dt>Flood</dt><dd>More than 10 messages from one device in 10 seconds</dd></div><div><dt>Replay</dt><dd>A sequence number or timestamp is old, in the style of GOOSE</dd></div></dl>
+<p>Five of the six attacks were detected within 0.04 to 0.09 seconds. The sixth was rejected by AWS IoT Core, so it was found in the logs about a minute later.</p>
+</div>
+<div>
 <figure><a href="images/iot-attack-run.png"><img src="images/iot-attack-run.png" width="1104" height="544" loading="lazy" alt="Terminal output listing eight alerts raised during the attack run, with detection times"></a><figcaption>One attack run, with each alert as the detector stored it.</figcaption></figure>
+</div>
 </article>
 <article data-file="devsecops">
+<div>
 <h3>No stored keys, no unscanned images</h3>
-<p>All infrastructure is defined in Terraform and deployed by GitHub Actions using OIDC, so there are no stored AWS keys. A Trivy scan must pass before an image ships.</p>
-<p>The platform also runs on Kubernetes.</p>
+<div class="flow across"><div class="row"><div><b>Pull request</b><span>Tests and Terraform plan</span></div></div><p></p><div class="row"><div><b>Approval</b><span>A person confirms</span></div></div><p></p><div class="row"><div class=key><b>Trivy scan</b><span>Blocks vulnerable images</span></div></div><p></p><div class="row"><div><b>Deploy</b><span>Terraform apply</span></div></div></div><dl class="rows"><div><dt>Sign-in</dt><dd>GitHub Actions uses OIDC to get one-hour credentials, so there are no AWS keys to leak.</dd></div><div><dt>Permissions</dt><dd>The deploy role can change only this project's own roles, within a fixed boundary.</dd></div><div><dt>Images</dt><dd>Changing the base image cut high and critical findings from 54 to 0. Trivy blocks new ones.</dd></div><div><dt>Supply chain</dt><dd>Third-party actions are pinned to an exact commit, not to a tag that can be moved.</dd></div><div><dt>Kubernetes</dt><dd>The same image runs on a local cluster, deployed with Helm and watched by Prometheus.</dd></div></dl>
+</div>
 </article>
 <article data-file="tools">
+<div>
 <h3>Tools used</h3>
-<ul class="tags"><li>AWS IoT Core</li><li>SQS</li><li>ECS Fargate</li><li>DynamoDB</li><li>SNS</li><li>Terraform</li><li>GitHub Actions</li><li>Docker</li><li>Kubernetes</li><li>Grafana</li><li>Trivy</li></ul>
+<dl class="rows two"><div><dt>AWS IoT Core</dt><dd>Authenticates devices and receives their messages</dd></div><div><dt>SQS</dt><dd>Queues messages for the detector</dd></div><div><dt>ECS Fargate</dt><dd>Runs the detector container</dd></div><div><dt>DynamoDB</dt><dd>Stores readings and alerts</dd></div><div><dt>SNS</dt><dd>Sends alert emails</dd></div><div><dt>Python</dt><dd>The detector and the simulated devices</dd></div><div><dt>Terraform</dt><dd>Defines all of the infrastructure</dd></div><div><dt>GitHub Actions</dt><dd>Tests and deploys every change</dd></div><div><dt>Trivy</dt><dd>Scans images for known vulnerabilities</dd></div><div><dt>Grafana</dt><dd>Shows message rates and alerts</dd></div><div><dt>Docker</dt><dd>Packages the detector</dd></div><div><dt>Kubernetes, Helm</dt><dd>Run the same image locally</dd></div></dl>
+</div>
+</article>
+</div></div>
+</section>
+
+<section class="win yellow" id="sdn-substation" aria-labelledby="t4">
+<div class="bar"><h2 id="t4" tabindex="-1">sdn-substation</h2><a class="x" href="#" aria-label="Close sdn-substation">×</a></div>
+<div class="body">
+<div class="files"></div>
+<div class="panes">
+<article data-file="overview" class=split>
+<div>
+<h3>Stopping forged trip messages in digital substations</h3>
+<p>In a digital substation, protection devices send GOOSE messages (IEC 61850) that tell circuit breakers to open. By default these messages are not authenticated, so a device on the network can forge or replay one.</p>
+<p>I built an emulated substation network with a Ryu SDN controller and Open vSwitch, then tested 3 defence modes against spoofing, insider and replay attacks.</p>
+<dl class="nums"><div><dt>195</dt><dd>test runs</dd></div><div><dt>3</dt><dd>attacks, each against 3 defence modes</dd></div><div><dt>~1 µs</dt><dd>added per frame</dd></div></dl><p class="meta">Code available on request.</p>
+</div>
+<div>
+<div class="flow"><div class="row"><div><b>Protection device</b><span>Genuine</span></div><div class=key><b>Hijacked device</b><span>Trusted, but hostile</span></div><div class=key><b>Outsider</b><span>Not trusted</span></div></div><p>GOOSE messages</p><div class="row"><div><b>Open vSwitch</b><span>Forwards or drops</span></div><div><b>Ryu controller</b><span>Decides what may pass</span></div></div><p>allowed messages</p><div class="row"><div><b>Subscriber</b><span>Acts on the trip message</span></div></div></div>
+</div>
+</article>
+<article data-file="results" class=split>
+<div>
+<h3>From 14,761 forged messages to 2 or 3</h3>
+<p>These figures are for a compromised device that the network already trusts, the hardest of the three attacks. The hybrid Guard mode let 2 to 3 forged frames through before it cut the device off, with no false alarms in the tests.</p>
+<p>The results are also shown on a Simscape Electrical model and a live Node-RED operator screen.</p>
+<p>The paper is under review for the IEEE PES General Meeting 2027.</p>
+</div>
+<div>
+<figure class="versus"><div><b>14,761</b><span>with the weakest of the three modes</span><i></i></div><div class="key"><b>2 to 3</b><span>with the hybrid Guard mode</span><i style="--w:.02%"></i></div><figcaption>Forged frames that reached the subscriber in a typical run, drawn to scale.</figcaption></figure>
+</div>
+</article>
+<article data-file="tools">
+<div>
+<h3>Tools used</h3>
+<dl class="rows two"><div><dt>Mininet</dt><dd>Emulates the substation network</dd></div><div><dt>Open vSwitch</dt><dd>The switch that carries the messages</dd></div><div><dt>Ryu</dt><dd>The controller that runs the defences</dd></div><div><dt>OpenFlow</dt><dd>Carries rules from controller to switch</dd></div><div><dt>IEC 61850 GOOSE</dt><dd>Trip messages, genuine and forged</dd></div><div><dt>Python</dt><dd>Defences, attacks and analysis</dd></div><div><dt>Simscape</dt><dd>Electrical model that shows the results</dd></div><div><dt>Node-RED, MQTT</dt><dd>Live operator screen</dd></div></dl>
+</div>
 </article>
 </div></div>
 </section>
