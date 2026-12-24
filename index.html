@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purvankit Khadatkar | Security portfolio</title>
-<meta name="description" content="Security projects by Purvankit Khadatkar: a SOC home lab, an SDN testbed for digital substations and an industrial IoT monitoring platform on AWS.">
+<title>Purvankit Khadatkar | Portfolio</title>
+<meta name="description" content="Projects by Purvankit Khadatkar: a security home lab, a breadboard CAN bus, IoT monitoring on AWS and a testbed for digital substations.">
 <meta property="og:title" content="Purvankit Khadatkar">
-<meta property="og:description" content="Security labs, detection rules and incident reports.">
+<meta property="og:description" content="Things I have built, and what I used to build them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://purvankit.github.io/portfolio-final/">
 <meta name="theme-color" content="#101012">
@@ -26,19 +26,66 @@
 <main class="desk">
 <header>
 <h1>Purvankit Khadatkar</h1>
-<p>Electrical and computer engineering student in Pune. I build networks, attack them on purpose, and write the rules that catch it.</p>
+<p>Electrical and computer engineering student in Pune. I like taking things apart to see how they work, then building my own.</p>
 </header>
 
-<nav class="icons" aria-label="Folders">
+<section aria-labelledby="projects">
+<h2 id="projects">Projects</h2>
+<nav class="icons" aria-label="Project folders">
 <a class="icon red" href="#soc-home-lab"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>soc-home-lab</a>
-<a class="icon yellow" href="#sdn-substation"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>sdn-substation</a>
+<a class="icon green" href="#can-bus"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>can-bus</a>
 <a class="icon blue" href="#iot-on-aws"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>iot-on-aws</a>
-<a class="icon green" href="#skills"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>skills</a>
-<a class="icon pink" href="#about"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>about</a>
-<a class="icon orange" href="#contact"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>contact</a>
-<a class="icon file" href="Resume/Resume_purvankit.pdf" target="_blank" rel="noopener"><span class="page"><i></i><i></i><i></i><i></i></span>resume.pdf</a>
+<a class="icon yellow" href="#sdn-substation"><span class="folder"><svg><use href="#back"/></svg><i></i><b></b></span>sdn-substation</a>
 </nav>
+</section>
+
+<section aria-labelledby="skills">
+<h2 id="skills">Skills</h2>
+<p class="hint">Pick a skill to see where I used it, or a project to see what went into it.</p>
+<div class="map">
+<svg class="wires" aria-hidden="true"></svg>
+<div class="skills">
+<div><h3>Security</h3><ul><li><button type="button" class="skill">Wazuh (SIEM)</button></li><li><button type="button" class="skill">Sysmon</button></li><li><button type="button" class="skill">Sigma</button></li><li><button type="button" class="skill">MITRE ATT&amp;CK</button></li><li><button type="button" class="skill">Log analysis</button></li><li><button type="button" class="skill">Incident response</button></li></ul></div>
+<div><h3>Systems and networks</h3><ul><li><button type="button" class="skill">Windows Server</button></li><li><button type="button" class="skill">Active Directory</button></li><li><button type="button" class="skill">Linux</button></li><li><button type="button" class="skill">VirtualBox</button></li><li><button type="button" class="skill">TCP/IP</button></li><li><button type="button" class="skill">SDN</button></li><li><button type="button" class="skill">ESP32</button></li></ul></div>
+<div><h3>Cloud</h3><ul><li><button type="button" class="skill">AWS</button></li><li><button type="button" class="skill">Docker</button></li><li><button type="button" class="skill">Terraform</button></li></ul></div>
+<div><h3>Code</h3><ul><li><button type="button" class="skill">Python</button></li><li><button type="button" class="skill">SQL</button></li><li><button type="button" class="skill">Git</button></li></ul></div>
+</div>
+<ul class="nodes" aria-live="polite">
+<li class="red" data-project="soc-home-lab"><button type="button">soc-home-lab</button><p></p></li>
+<li class="green" data-project="can-bus"><button type="button">can-bus</button><p></p></li>
+<li class="blue" data-project="iot-on-aws"><button type="button">iot-on-aws</button><p></p></li>
+<li class="yellow" data-project="sdn-substation"><button type="button">sdn-substation</button><p></p></li>
+</ul>
+</div>
+<p class="aside" hidden>None of these four. I used SQL in a <a href="https://github.com/purvankit/student_form">student registration form</a> that saves its entries to MySQL.</p>
+</section>
+
+<section aria-labelledby="about">
+<h2 id="about">About</h2>
+<p class="big">I'm in the final year of my degree at <b class="pink">MIT World Peace University</b>. Before security I built websites, including a <b class="orange">live Shopify store</b>. I also practise on <a class="green" href="https://tryhackme.com/p/erebus">TryHackMe</a>, where I'm in the top 15% of users.</p>
+<ol class="time">
+<li class="pink" style="--s:1;--l:58"><strong>BTech, Electrical and Computer Engineering</strong> <span>Aug 2022 to May 2027</span><i></i></li>
+<li class="orange" style="--s:13;--l:4"><strong>Front end developer, Excavate India</strong> <span>Aug to Nov 2023</span><i></i></li>
+<li class="green" style="--s:36;--l:5"><strong><a href="#can-bus">can-bus</a></strong> <span>Jul to Nov 2025</span><i></i></li>
+<li class="yellow" style="--s:49;--l:4"><strong><a href="#sdn-substation">sdn-substation</a></strong> <span>Aug to Nov 2026</span><i></i></li>
+<li class="blue" style="--s:52;--l:1"><strong><a href="#iot-on-aws">iot-on-aws</a></strong> <span>Nov 2026</span><i></i></li>
+<li class="red" style="--s:53;--l:1"><strong><a href="#soc-home-lab">soc-home-lab</a></strong> <span>Dec 2026</span><i></i></li>
+</ol>
+<div class="years" aria-hidden="true"><span style="--s:6">2023</span><span style="--s:18">2024</span><span style="--s:30">2025</span><span style="--s:42">2026</span><span style="--s:54">2027</span></div>
+</section>
+
+<section aria-labelledby="contact">
+<h2 id="contact">Contact</h2>
+<a class="mail" href="mailto:purvankit8@gmail.com">purvankit8@gmail.com</a>
+<p class="social">
+<a class="blue" href="https://linkedin.com/in/purvankit-khadatkar-215a5b220">LinkedIn</a>
+<a class="yellow" href="https://github.com/purvankit">GitHub</a>
+<a class="red" href="https://tryhackme.com/p/erebus">TryHackMe</a>
+</p>
+</section>
 </main>
+
+<a class="resume" href="Resume/Resume_purvankit.pdf" target="_blank" rel="noopener">Resume</a>
 
 <section class="win red" id="soc-home-lab" aria-labelledby="t1">
 <div class="bar"><h2 id="t1" tabindex="-1">soc-home-lab</h2><a class="x" href="#" aria-label="Close soc-home-lab">×</a></div>
@@ -103,6 +150,30 @@
 </div></div>
 </section>
 
+<section class="win green" id="can-bus" aria-labelledby="t4">
+<div class="bar"><h2 id="t4" tabindex="-1">can-bus</h2><a class="x" href="#" aria-label="Close can-bus">×</a></div>
+<div class="body">
+<div class="files"></div>
+<div class="panes">
+<article data-file="overview">
+<h3>A car's nervous system, on a breadboard</h3>
+<p>The parts of a car talk over a shared pair of wires called a CAN bus, and nothing on it checks who is speaking. I wanted to see that for myself, so I built a tiny one to tinker with.</p>
+<figure><a href="images/can-bench.jpg"><img src="images/can-bench.jpg" width="1400" height="1050" loading="lazy" alt="Two ESP32 boards, two CAN modules and sensors wired together on a breadboard"></a></figure>
+<p class="meta">2025</p>
+<p><a class="go" href="https://github.com/purvankit/can-bus-bench">See the code on GitHub</a></p>
+</article>
+<article data-file="experiments">
+<h3>Being rude to my own bus</h3>
+<p>One board shares sensor readings and another listens in. Then I misbehave: I flood the wires with junk, or record old messages and play them back.</p>
+<p>A short Python script reads the recording afterwards and points out where each of those happened.</p>
+</article>
+<article data-file="tools">
+<h3>Tools used</h3>
+<ul class="tags"><li>ESP32</li><li>MCP2515</li><li>VL53L0X</li><li>MPU6050</li><li>Arduino</li><li>Python</li></ul>
+</article>
+</div></div>
+</section>
+
 <section class="win blue" id="iot-on-aws" aria-labelledby="t3">
 <div class="bar"><h2 id="t3" tabindex="-1">iot-on-aws</h2><a class="x" href="#" aria-label="Close iot-on-aws">×</a></div>
 <div class="body">
@@ -134,43 +205,6 @@
 <ul class="tags"><li>AWS IoT Core</li><li>SQS</li><li>ECS Fargate</li><li>DynamoDB</li><li>SNS</li><li>Terraform</li><li>GitHub Actions</li><li>Docker</li><li>Kubernetes</li><li>Grafana</li><li>Trivy</li></ul>
 </article>
 </div></div>
-</section>
-
-<section class="win green" id="skills" aria-labelledby="t4">
-<div class="bar"><h2 id="t4" tabindex="-1">skills</h2><a class="x" href="#" aria-label="Close skills">×</a></div>
-<div class="body one"><div class="panes"><article>
-<h3>Security operations</h3>
-<ul class="tags"><li>Wazuh (SIEM)</li><li>Sysmon</li><li>Sigma</li><li>MITRE ATT&amp;CK</li><li>Log analysis</li><li>Incident response</li></ul>
-<h3>Systems and networking</h3>
-<ul class="tags"><li>Windows Server</li><li>Active Directory</li><li>Linux (Ubuntu, Kali)</li><li>VirtualBox</li><li>TCP/IP</li><li>SDN</li></ul>
-<h3>Cloud</h3>
-<ul class="tags"><li>AWS</li><li>Docker</li><li>Terraform</li></ul>
-<h3>Languages and tools</h3>
-<ul class="tags"><li>Python</li><li>SQL</li><li>Git</li></ul>
-</article></div></div>
-</section>
-
-<section class="win pink" id="about" aria-labelledby="t5">
-<div class="bar"><h2 id="t5" tabindex="-1">about</h2><a class="x" href="#" aria-label="Close about">×</a></div>
-<div class="body one"><div class="panes"><article>
-<h3>Education</h3>
-<p><strong>BTech, Electrical and Computer Engineering</strong><br>MIT World Peace University, Pune<br><span class="meta">August 2022 to May 2027</span></p>
-<h3>Experience</h3>
-<p><strong>Front End Developer, Excavate India</strong><br>Designed and developed the company's Shopify website and took it from build to live deployment.<br><span class="meta">August to November 2023, Pune</span></p>
-<h3>Security training</h3>
-<p><strong>TryHackMe</strong><br>Ranked in the top 15% of users, with 6 hands-on security rooms completed.</p>
-<p><a class="go" href="https://tryhackme.com/p/erebus">See the TryHackMe profile</a></p>
-</article></div></div>
-</section>
-
-<section class="win orange" id="contact" aria-labelledby="t6">
-<div class="bar"><h2 id="t6" tabindex="-1">contact</h2><a class="x" href="#" aria-label="Close contact">×</a></div>
-<div class="body one"><div class="panes"><article class="links">
-<a href="mailto:purvankit8@gmail.com"><span>Email</span>purvankit8@gmail.com</a>
-<a href="https://linkedin.com/in/purvankit-khadatkar-215a5b220"><span>LinkedIn</span>purvankit-khadatkar</a>
-<a href="https://github.com/purvankit"><span>GitHub</span>purvankit</a>
-<a href="https://tryhackme.com/p/erebus"><span>TryHackMe</span>erebus</a>
-</article></div></div>
 </section>
 
 <script src="js/main.js"></script>
