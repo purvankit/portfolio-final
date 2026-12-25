@@ -1,7 +1,9 @@
 // "Run the attack": a short illustrated replay on the first page of each project.
 // The nodes and links are plain HTML. This file moves the messages between them.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+// Every time in the replays is multiplied by this: higher is slower
+const SLOW = 1.6;
+const pause = (ms) => new Promise((done) => setTimeout(done, ms * SLOW));
 
 const scenes = {
   'soc-home-lab': async ({ say, send, light, tag }) => {
@@ -106,7 +108,7 @@ for (const scene of document.querySelectorAll('.scene')) {
         const dot = document.createElement('i');
         dot.className = bad ? 'dot bad' : 'dot';
         stage.append(dot);
-        flying.push(dot.animate(frames, { duration: ms, fill: 'both' }).finished.then(() => dot.remove(), () => {}));
+        flying.push(dot.animate(frames, { duration: ms * SLOW, fill: 'both' }).finished.then(() => dot.remove(), () => {}));
         await pause(gap);
       }
       await Promise.all(flying);
