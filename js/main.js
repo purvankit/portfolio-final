@@ -2,7 +2,7 @@
 const root = document.documentElement;
 const wins = [...document.querySelectorAll('.win')];
 const phone = matchMedia('(max-width: 760px)');
-const behind = [document.querySelector('.desk'), document.querySelector('.resume')];
+const behind = [...document.querySelectorAll('.desk, .tabs, .resume')];
 
 for (const win of wins) {
   // Build the file list from the articles
@@ -119,6 +119,26 @@ addEventListener('keydown', (e) => {
 addEventListener('popstate', route);
 addEventListener('hashchange', route);
 route();
+
+// Section tabs: light the one being read. The reading line moves from the top of the screen
+// to the bottom as the page is scrolled, so the short last sections get their turn too.
+const tabs = document.querySelector('.tabs');
+const links = [...tabs.querySelectorAll('a')];
+let chosenTab;
+function lightTab() {
+  const line = innerHeight * Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight));
+  const now = chosenTab || links.findLast((a) => document.querySelector(a.hash).getBoundingClientRect().top <= line + 1) || links[0];
+  if (now.hasAttribute('aria-current')) return;
+  links.forEach((a) => a.removeAttribute('aria-current'));
+  now.setAttribute('aria-current', 'true');
+  tabs.className = `tabs ${now.className}`;
+}
+// A clicked tab stays lit until the visitor scrolls on their own
+links.forEach((a) => a.addEventListener('click', () => { chosenTab = a; lightTab(); }));
+['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((type) => addEventListener(type, () => (chosenTab = null), { passive: true }));
+addEventListener('scroll', lightTab, { passive: true });
+addEventListener('resize', lightTab);
+lightTab();
 
 // Skills map: what each skill did in each project
 const used = {

@@ -5,6 +5,7 @@ A folder-themed portfolio site. Each project is a coloured folder, and opening o
 Live: https://purvankit.github.io/portfolio-final/
 
 - Plain HTML, CSS and JavaScript, with no build step
+- Folder tabs along the top follow the section being read
 - Every project has its own link, such as `#soc-home-lab`
 - Each project opens with a short animated replay of an attack, in `js/scenes.js`
 - The arrow keys, or the arrows beside a window, move between projects
